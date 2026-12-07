@@ -1,0 +1,70 @@
+﻿# Archives and backups
+*.zip
+*.rar
+*.7z
+*.bak
+*.backup
+
+# Composer dependencies
+vendor/
+**/vendor/
+
+# Node dependencies
+node_modules/
+**/node_modules/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+**/config.local.php
+**/secrets.php
+*.pem
+*.key
+*.jks
+*.keystore
+**/key.properties
+
+# Database dumps (pending security review)
+*.sql
+*.sql.gz
+
+# User uploads and private media
+**/uploads/
+**/private_uploads/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.cache
+.DS_Store
+Thumbs.db
+
+# Flutter generated files
+**/.dart_tool/
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+**/.pub-cache/
+**/.pub/
+**/build/
+**/android/local.properties
+**/android/.gradle/
+**/ios/Pods/
+**/ios/Flutter/ephemeral/
+
+# IDE files
+.idea/
+.vscode/
+
+# Local application configuration - pending review
+/backend/config/database.php
+/backend/config/app.php
+
+# Android release packages
+*.apk
+*.aab
+
+/backend/temp/mpdf/

@@ -1,0 +1,71 @@
+# =====================================================================
+# INABA (إنابة) — Production Web Root Configuration (.htaccess)
+# Domain: https://novacore.blog
+# Environment: Hostinger Shared Cloud Hosting (Apache 2.4 / LiteSpeed)
+# =====================================================================
+
+# 1. Disable directory browsing and server-side CGI execution
+Options -Indexes -ExecCGI
+
+# 2. Character encoding
+AddDefaultCharset UTF-8
+
+# 3. Security Headers
+<IfModule mod_headers.c>
+    # Prevent MIME sniffing
+    Header always set X-Content-Type-Options "nosniff"
+    # Prevent clickjacking / framing
+    Header always set X-Frame-Options "SAMEORIGIN"
+    # Legacy XSS filter
+    Header set X-XSS-Protection "1; mode=block"
+    # Strict referrer policy
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# 4. HTTPS & Canonical Domain Enforcement
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Redirect HTTP to HTTPS
+    RewriteCond %{HTTPS} off
+    RewriteCond %{HTTP:X-Forwarded-Proto} !https
+    RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+# 5. Block Access to Hidden & Sensitive Files
+<FilesMatch "(^\.|\.(env|sql|log|bak|conf|ini|sh|yml|yaml|md|twig|json|lock)$)">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order Deny,Allow
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Allow public access to manifest if present
+<FilesMatch "(manifest\.json|browserconfig\.xml)$">
+    <IfModule mod_authz_core.c>
+        Require all granted
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order Allow,Deny
+        Allow from all
+    </IfModule>
+</FilesMatch>
+
+# 6. Clean Extensionless PHP URLs (e.g. /about -> about.php, /contact -> contact.php)
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # A. Pass through existing files and directories directly (images, css, js, api, download, uploads)
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # B. Internally rewrite valid extensionless URLs to corresponding .php file if it exists
+    RewriteCond %{DOCUMENT_ROOT}/$1.php -f [OR]
+    RewriteCond %{REQUEST_FILENAME}.php -f
+    RewriteRule ^(.+?)/?$ $1.php [L,QSA]
+</IfModule>
+

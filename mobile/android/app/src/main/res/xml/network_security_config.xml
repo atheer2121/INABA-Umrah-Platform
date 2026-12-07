@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    INABA Android Network Security Configuration (Main / Production)
+    Strictly forbids insecure cleartext (HTTP) traffic to protect user credentials
+    and production API transmissions against MITM vulnerabilities.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

@@ -1,0 +1,21 @@
+# INABA Android APK Distribution Header Configuration
+<IfModule mod_mime.c>
+    AddType application/vnd.android.package-archive .apk
+</IfModule>
+
+<IfModule mod_headers.c>
+    <FilesMatch "\.apk$">
+        Header set Content-Disposition "attachment; filename=\"inaba-android.apk\""
+        Header set X-Content-Type-Options "nosniff"
+        Header set Cache-Control "public, max-age=86400"
+    </FilesMatch>
+</IfModule>
+
+# Prevent directory listing
+Options -Indexes
+
+# Prevent PHP script execution in the download folder
+<FilesMatch "\.php$">
+    Require all denied
+</FilesMatch>
+
